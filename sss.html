@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Aamir - Portfolio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --primary-color: #e63946;
+            --secondary-color: #f1faee;
+            --accent-color: #fcd53f; /* The yellow blob color */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; /* Prevents scrollbars from the blob */
+            position: relative;
+        }
+
+        .main-container {
+            height: 100vh;
+        }
+
+        /* --- Social Sidebar --- */
+        .social-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 80px; /* Adjust width as needed */
+            border-right: 1px solid #e0e0e0;
+            z-index: 10;
+        }
+
+        .social-sidebar .nav-link {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-sidebar .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        /* --- Main Content Area --- */
+        .content-area {
+            padding-left: 80px; /* Same as sidebar width */
+            position: relative;
+            z-index: 5;
+        }
+
+        /* --- Header --- */
+        .portfolio-header {
+            padding: 1.5rem 2rem;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .nav-link-custom {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            margin: 0 1rem;
+        }
+        
+        .hamburger-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            padding: 2rem;
+        }
+        
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+        
+        .hero-section .subtitle {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            min-height: 48px; /* Prevents layout shift during typing */
+        }
+        
+        .hero-section p {
+            max-width: 600px; /* Limits the width of the paragraph */
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .contact-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            background-color: #d62839;
+            color: white;
+        }
+
+        /* --- Background Blob (Static Version) --- */
+        .blob {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background-color: var(--accent-color);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            opacity: 0.8;
+            right: -150px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        /* --- Vertical Email Text --- */
+        .vertical-text {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: bottom right;
+            text-decoration: none;
+            color: #888;
+            font-weight: 600;
+            letter-spacing: 2px;
+            z-index: 10;
+        }
+
+        /* --- Offcanvas Menu --- */
+        .offcanvas-body .nav-link {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="social-sidebar d-flex flex-column justify-content-center align-items-center">
+        <nav class="nav flex-column">
+            <a class="nav-link" href="#"><i class="bi bi-instagram"></i></a>
+            <a class="nav-link" href="#"><i class="bi bi-youtube"></i></a>
+            <a class="nav-link" href="#"><i class="bi bi-dribbble"></i></a>
+            <a class="nav-link" href="#"><i class="bi bi-linkedin"></i></a>
+        </nav>
+    </div>
+
+    <main class="content-area">
+        <div class="container-fluid">
+            <header class="portfolio-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <img src="https://via.placeholder.com/50" alt="Muhammad Aamir" class="profile-pic me-3">
+                </div>
+                <div class="d-flex align-items-center">
+                    <a href="#" class="nav-link-custom">Curriculum Vitae | CV</a>
+                    <i class="bi bi-list hamburger-icon" data-bs-toggle="offcanvas" data-bs-target="#menuOffcanvas" aria-controls="menuOffcanvas"></i>
+                </div>
+            </header>
+
+            <div class="hero-section d-flex align-items-center" style="height: calc(100vh - 90px);">
+                <div>
+                    <h4>G'day, I'm</h4>
+                    <h1>Muhammad Aamir,</h1>
+                    <h2 class="subtitle"><span id="typed-text"></span></h2>
+                    <p class="mt-4">
+                        I'm a skilled mobile app developer with over 4 years of experience in the IT industry. Using React Native, I create full-stack mobile apps that cater to the needs of diverse clients. My expertise lies in developing hybrid apps for both Android and iOS platforms, ensuring that users have access to efficient and user-friendly applications.
+                    </p>
+                    <a href="#" class="contact-btn mt-4 d-inline-block">Contact me!</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="blob"></div>
+
+    <a href="mailto:malikaamirdev@gmail.com" class="vertical-text">malikaamirdev@gmail.com</a>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="menuOffcanvas" aria-labelledby="menuOffcanvasLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="menuOffcanvasLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-flex justify-content-center align-items-center">
+        <nav class="nav flex-column text-center">
+            <a class="nav-link" href="#">HOME</a>
+            <a class="nav-link" href="#">MY SELF</a>
+            <a class="nav-link" href="#">EXPERIENCE</a>
+            <a class="nav-link" href="#">MY WORK</a>
+            <a class="nav-link" href="#">CONTACT</a>
+        </nav>
+      </div>
+    </div>
+    <!-- Projects Section -->
+<section id="projects" class="py-5" style="background-color:#000; color:#fff;">
+  <div class="container">
+    <!-- Section Title -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#CF4647;">Things I’ve Worked On</h2>
+      <p class="text-white-50">Some of my featured projects</p>
+    </div>
+
+    <!-- Row 1 - Timetable Generator -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <h6 class="text-uppercase text-white-50">Featured Project</h6>
+        <h3 class="fw-bold" style="color:#CF4647;">Automatic Timetable Generator</h3>
+        <p class="text-white-50">
+          A full-stack application that automates timetable generation for colleges. 
+          Includes teacher allocation, subject preferences, classroom assignment, and 
+          genetic algorithm optimization to ensure no clashes and optimal scheduling.
+        </p>
+        <p class="small">
+          <span class="badge bg-danger me-1">Node.js</span>
+          <span class="badge bg-danger me-1">MySQL</span>
+          <span class="badge bg-light text-dark me-1">React</span>
+          <span class="badge bg-danger">Algorithm</span>
+        </p>
+        <a href="#" class="btn btn-outline-light mt-2">View Details</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://via.placeholder.com/450x300" 
+             class="img-fluid rounded shadow" 
+             alt="Timetable Generator">
+      </div>
+    </div>
+
+    <!-- Row 2 - Apex Education Website -->
+    <div class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <h6 class="text-uppercase text-white-50">Featured Project</h6>
+        <h3 class="fw-bold" style="color:#CF4647;">Apex Education Website</h3>
+        <p class="text-white-50">
+          A responsive education consultancy website with dynamic hero sliders, 
+          program pages, student testimonials, and WhatsApp integration for 
+          instant counsellor communication. Built with modern UI and Firebase integration.
+        </p>
+        <p class="small">
+          <span class="badge bg-danger me-1">React</span>
+          <span class="badge bg-light text-dark me-1">Bootstrap</span>
+          <span class="badge bg-danger">Firebase</span>
+        </p>
+        <a href="#" class="btn btn-outline-light mt-2">View Details</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://via.placeholder.com/450x300" 
+             class="img-fluid rounded shadow" 
+             alt="Apex Education Website">
+      </div>
+    </div>
+
+    <!-- Row 3 - Lecturer Dashboard -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <h6 class="text-uppercase text-white-50">Featured Project</h6>
+        <h3 class="fw-bold" style="color:#CF4647;">Lecturer Timetable Dashboard</h3>
+        <p class="text-white-50">
+          An analytics dashboard for faculty timetables, showing insights like total 
+          teaching hours per day, theory vs lab distribution, and workload balance. 
+          Includes export to PDF/Excel for reporting.
+        </p>
+        <p class="small">
+          <span class="badge bg-danger me-1">React</span>
+          <span class="badge bg-danger me-1">Chart.js</span>
+          <span class="badge bg-light text-dark me-1">Node.js</span>
+          <span class="badge bg-danger">PDF/Excel</span>
+        </p>
+        <a href="#" class="btn btn-outline-light mt-2">View Details</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://via.placeholder.com/450x300" 
+             class="img-fluid rounded shadow" 
+             alt="Lecturer Dashboard">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    
+    <script>
+        // Typed.js Initialization
+        var options = {
+            strings: [
+                'A Full Stack Hybrid App Developer', 
+                'I build things for the App', 
+                'A Mobile App Developer'
+            ],
+            typeSpeed: 50,
+            backSpeed: 25,
+            backDelay: 1500,
+            startDelay: 500,
+            loop: true
+        };
+
+        var typed = new Typed('#typed-text', options);
+    </script>
+
+</body>
+</html>

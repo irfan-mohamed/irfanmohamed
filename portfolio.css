@@ -1,0 +1,256 @@
+
+
+body{
+    font-family: Quicksand, Montserrat, Source Code Pro, sans-serif;
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+.logo{
+    cursor: pointer;
+}
+.hamburger-menu{
+    cursor: pointer;
+}
+.offcanvas-body .nav-link {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 1rem 0;
+        }
+.offcanvas-body .nav-link:hover{
+    color: #000;
+}
+
+.dummy{
+    height: 107px;
+    width: 100%;
+}
+.rightSideElement{
+    width: 20px;
+    position: fixed;
+    bottom: 0px;
+    right: 48px;
+    z-index: 1;
+}
+.rightSideElement .sideElementItem{
+    writing-mode: vertical-rl;
+    letter-spacing: 5px;
+    color: #000;
+}
+.leftSideElements{
+    width: 20px;
+    position: fixed;
+    bottom: 0px;
+    left: 48px;
+
+}
+.sideElementItem{
+    margin: 30px 0;
+}
+.sideElementItem svg{
+    color: #000;
+}
+.sideElementItem svg:hover{
+    cursor: pointer;
+    color: #CF4647;
+}
+.sideElementLine{
+    width: 1px;
+    height: 190px;
+    margin: 10px auto 0;
+    background-color: black;
+}
+.main-container{
+    max-width: 1320px;
+}
+.headText h1{
+    font-size: clamp(40px, 8vw, 80px);;
+    font-weight: 700;
+    font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.headText h2{
+    color: #CF4647;
+}
+
+.main-container .yellow-back{
+    z-index: -1;
+    position: absolute;
+    right: -56px;
+    bottom: 35px;
+    width: 700px;
+    height: 700px;
+    background-color: #f5d061;
+    box-shadow:  10px 10px 5px 0 rgba(0, 0, 0, .75);
+    border-radius: 50%;
+}
+.headText{
+    max-width: 800px;
+}
+.headText .headPara{
+    max-width: 600px;
+    font-size: 20px;
+    font-weight: 300;
+}
+.line{
+    height: 1px;
+    background-color: #000;
+}
+.about{
+    height: 90vh;
+}
+.about h1{
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 700;
+    font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.aboutContent .headPara{
+    max-width: 750px;
+    font-size: 20px;
+    font-weight: 300;
+}
+.photoContainer{
+    width: 300px;
+    height: 400px;
+    background-color: #CF4647;
+    border-radius:10px ;
+}
+.photoContainerPhone{
+    margin: auto;
+    width: 200px;
+    height: 200px;
+    background-color: #CF4647;
+    border-radius:50% ;
+}
+.experience{
+    height: 90vh;
+}
+.experience .line{
+    width: 55rem;
+}
+.experienceContent{
+    min-width: 350px;
+    max-width: 900px;
+    height: 90vh;
+}
+.lineSelector{
+    height: 60vh;
+    width: 2px;
+    background-color: #000;
+
+}
+.cardContents{
+    height: 60vh;
+}
+#skills{
+    height: 70vh;
+}
+#certifications{
+    height: 70vh;
+}
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Header fade-in on load */
+header {
+  animation: slideDown 1s ease forwards;
+  opacity: 0;
+}
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Hero text fade-up */
+.hero-section h1,
+.hero-section h2,
+.hero-section p,
+.hero-section button {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+.hero-section h1:nth-child(1) { animation-delay: 0.3s; }
+.hero-section h1:nth-child(2) { animation-delay: 0.6s; }
+.hero-section h2 { animation-delay: 0.9s; }
+.hero-section p { animation-delay: 1.2s; }
+.hero-section button { animation-delay: 1.5s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Buttons hover effect */
+.btn-outline-danger,
+.btn-danger {
+  transition: all 0.3s ease;
+}
+.btn-outline-danger:hover,
+.btn-danger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(207, 70, 71, 0.3);
+}
+
+/* Card hover animation */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+/* Project images hover zoom */
+#projects img {
+  transition: transform 0.5s ease;
+}
+#projects img:hover {
+  transform: scale(1.05);
+}
+
+/* Skills progress bar animation */
+.progress-bar {
+  width: 0 !important;
+  transition: width 2s ease;
+}
+.progress-bar.animate {
+  width: var(--target-width) !important;
+}
+
+/* Contact form animation */
+form {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(207,70,71,0.2);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .headText {
+    text-align: center;
+  }
+  .hero-section {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .aboutContent {
+    flex-direction: column;
+  }
+  .sideElements {
+    display: none;
+  }
+}
