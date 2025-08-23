@@ -5,7 +5,9 @@ body{
     overflow-x: hidden;
     height: 100vh;
 }
-
+header{
+    backdrop-filter: blur(10px);
+}
 .logo{
     cursor: pointer;
 }
@@ -253,4 +255,30 @@ form:hover {
   .sideElements {
     display: none;
   }
+}
+
+.about,
+.experience,
+#skills,
+#certifications {
+    height: auto; 
+    min-height: 100vh;
+}
+
+
+.cardContents {
+    height: auto; 
+    margin: 0 auto;
+}
+
+.experience .lineSelector {
+    display: none; 
+}
+
+
+@media (max-width: 768px) {
+    .col-md-9.m-5 {
+        margin: 1rem 0 !important; 
+        width: 100%;
+    }
 }
