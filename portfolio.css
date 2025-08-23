@@ -299,3 +299,12 @@ form:hover {
         width: 100%;
     }
 }
+@media (max-width: 375px) {
+  h1 {
+    font-size: 1.4rem; /* smaller title */
+  }
+  .btn {
+    font-size: 0.8rem; /* smaller button text */
+    padding: 6px 10px;
+  }
+}

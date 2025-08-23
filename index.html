@@ -525,6 +525,16 @@
         }
 
     </script>
+    <script>
+  document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      let offcanvasElement = document.getElementById('menuOffcanvas');
+      let offcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+      offcanvas.hide();
+    });
+  });
+</script>
+
 </body>
 
 </html>
