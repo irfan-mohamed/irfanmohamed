@@ -11,6 +11,12 @@ header{
 .logo{
     cursor: pointer;
 }
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+  border-radius: 50%;
+}
 .hamburger-menu{
     cursor: pointer;
 }
@@ -117,12 +123,23 @@ header{
     background-color: #CF4647;
     border-radius:10px ;
 }
+.photoContainer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+}
 .photoContainerPhone{
     margin: auto;
     width: 200px;
     height: 200px;
     background-color: #CF4647;
     border-radius:50% ;
+}
+.photoContainerPhone img {
+    border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
 }
 .experience{
     height: 90vh;
